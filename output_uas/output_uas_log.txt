@@ -1,0 +1,65 @@
+========================================================================
+1. RINGKASAN PREPROCESSING & SPLIT DATA (ANTI DATA LEAKAGE)
+========================================================================
+Total baris dataset           : 500
+Fitur digunakan               : ['Age', 'Gender', 'Country', 'Product_Category', 'Rating']
+Median Purchase_Amount (Train): 9684.00
+Data Train (80%)              : 400 baris | Kelas 0: 200, Kelas 1: 200
+Data Test  (20%)              : 100 baris | Kelas 0: 50, Kelas 1: 50
+
+========================================================================
+2. HASIL TUNING PARAMETER (5-FOLD STRATIFIED CV - METRIK F1-SCORE)
+========================================================================
+LogReg_L1      | Best CV F1: 0.4696 | Params: {'clf__C': 5.0}
+LogReg_L2      | Best CV F1: 0.4699 | Params: {'clf__C': 0.5}
+Boosting_HGB   | Best CV F1: 0.5280 | Params: {'clf__learning_rate': 0.03, 'clf__max_iter': 100, 'clf__max_leaf_nodes': 15}
+
+========================================================================
+3. PERBANDINGAN EVALUASI MODEL PADA DATA TEST
+========================================================================
+   Model     Akurasi Presisi Recall F1 (Utama) ROC-AUC
+   LogReg_L1  47.00%  46.81% 44.00%   0.4536    0.4644
+   LogReg_L2  48.00%  47.83% 44.00%   0.4583    0.4624
+Boosting_HGB  54.00%  54.35% 50.00%   0.5208    0.5464
+
+========================================================================
+CONFUSION MATRIX SETIAP MODEL
+========================================================================
+
+[LogReg_L1]
+          Prediksi 0  Prediksi 1
+Aktual 0          25          25
+Aktual 1          28          22
+
+[LogReg_L2]
+          Prediksi 0  Prediksi 1
+Aktual 0          26          24
+Aktual 1          28          22
+
+[Boosting_HGB]
+          Prediksi 0  Prediksi 1
+Aktual 0          29          21
+Aktual 1          25          25
+
+========================================================================
+4. CONTOH PREDIKSI DATA TEST (MODEL TERBAIK F1: Boosting_HGB)
+========================================================================
+     Age  Gender      Country Product_Category  Rating  Purchase_Amount  Aktual  Prediksi  Prob_Kelas_1 Status
+440   18    Male        Nepal         Clothing     4.1            17686       1         1        0.6035  BENAR
+163   56  Female    Sri Lanka          Grocery     2.2             4909       0         0        0.3005  BENAR
+188   49  Female  Afghanistan             Toys     4.3            19298       1         0        0.4604  SALAH
+
+Analisis Singkat Kesalahan & Keterbatasan:
+- Fitur demografis & kategori saja memiliki sinyal prediktif terbatas terhadap nominal belanja.
+- Kesalahan prediksi (FP/FN) muncul ketika pelanggan dengan profil serupa memiliki nilai transaksi di sekitar ambang median.
+- Ukuran dataset relatif kecil (500 baris) sehingga model kompleks berisiko mengalami varians atau mendekati baseline.
+
+========================================================================
+[SUKSES] Semua hasil & artefak tersimpan di folder: c:\Users\Putra yasa\Documents\UTS_PM\output_uas
+- model_uas_logreg_boosting.joblib
+- config_uas.json
+- uas_f1_comparison.png
+- uas_roc_curve.png
+- uas_confusion_matrix.png
+- output_uas_log.txt
+========================================================================
