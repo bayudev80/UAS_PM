@@ -19,7 +19,8 @@ Perbandingan performa **Logistic Regression berpenalti (L1 Lasso & L2 Ridge)** d
 ## Dataset & Preprocessing (Anti-Data Leakage)
 
 - **Dataset:** `python_practice_dataset.csv` (500 baris; fitur yang dipakai: `Age`, `Gender`, `Country`, `Product_Category`, `Rating`; kolom `ID`, `Name`, `Join_Date` dibuang).
-- **Tautan Sumber Data:** _Practice Dataset: Sales & Customer Data_ oleh Zuhairkhan13 (Kaggle) — tambahkan URL Kaggle lengkap di sini jika ingin menyertakan tautan langsung.
+- **Tautan Sumber Data:** _Practice Dataset: Sales & Customer Data_ oleh Zuhairkhan13 (Kaggle) https://www.kaggle.com/datasets/zuhairkhan13/practice-dataset-sales-and-customer-data-
+500-rows
 - **Stratified Split:** 80:20 (`400` data train, `100` data test, `random_state=42`) dilakukan sebelum menghitung ambang target dan fitting fitur.
 - **Target Binerisasi (Train-Only):** Median `Purchase_Amount` dihitung dari data train (`9684.00`), lalu dipakai untuk melabeli data train dan test.
 - **Pipeline Terintegrasi (`ColumnTransformer` & `Pipeline`):**
